@@ -36,4 +36,10 @@ Three candidate mechanisms have been tested against the massive dispersion relat
    $$\frac{\omega^2}{C_t^2 N^2} = |\mathbf{k}|^2 + \mu^2 - \frac{q^2}{C_u^2} + \ell^2 q^4$$
    - Verified with SymPy: $\omega^2 \ge 0$ for all $(\mathbf{k}, q)$ when $\mu^2 \ge \frac{1}{4\ell^2 C_u^4}$.
    - Because $\mathcal{L}$ remains first-order in $\partial_t\phi$, there are **no Ostrogradsky ghosts in $t$-evolution** and the $t$-Hamiltonian is positive semi-definite ($\mathcal{H} \ge 0$).
-   - **Limitation:** Breaks 5D $SO(3,2)$ Lorentz symmetry and **does not stabilize massless fields ($\mu = 0$)**, which remain unstable for $0 < |q| < \frac{1}{\ell C_u}$ at $|\mathbf{k}| = 0$.
+   - **Limitation:** Breaks 5D $SO(3,2)$ Lorentz symmetry and **does not stabilize massless fields ($\mu = 0$)** on an infinite $u$-domain, which remain unstable for $0 < |q| < \frac{1}{\ell C_u}$ at $|\mathbf{k}| = 0$.
+
+4. **Massless Fields ($\mu = 0$) on a Finite $u$-Interval $[0, L_u]$ + Lifshitz Term — WORKS IF $L_u \le \pi C_u \ell$:**  
+   If $u \in [0, L_u]$ with Neumann boundary conditions ($\partial_u \phi = 0$ at $u = 0, L_u$, avoiding closed $u$-loops), then $q_n = n\pi / L_u$ ($n = 0, 1, 2, \dots$):
+   - For $n = 0$: $\omega^2/(C_t^2 N^2) = |\mathbf{k}|^2$ (exact 4D massless dispersion).
+   - For all $n \ge 1$: $-\frac{q_n^2}{C_u^2} + \ell^2 q_n^4 \ge 0$ for all $|\mathbf{k}| \ge 0$ if and only if $L_u \le \pi C_u \ell$.
+   - **Limitation:** Bounds the total $u$-span by the UV scale $\pi C_u \ell$ (making $u$ a microscopic timeline band if $\ell$ is microscopic). For non-compact $u \in (-\infty,\infty)$, massless gauge fields would instead require localization to 4D timeline slices ($u = u_0$).

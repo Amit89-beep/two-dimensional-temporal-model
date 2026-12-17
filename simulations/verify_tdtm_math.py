@@ -157,7 +157,15 @@ def verify_phase2_stabilization():
     f_min = sp.simplify(f.subs(q, q_crit))
     assert f_min == mu**2 - 1 / (4 * C_u**4 * ell**2)
 
-    print("[PASS] Phase 2 Lifshitz-type u-stabilization threshold.")
+    n, L_u = sp.symbols("n L_u", positive=True, real=True)
+    q_n = n * sp.pi / L_u
+    interval_shift = sp.factor(-q_n**2 / C_u**2 + ell**2 * q_n**4)
+    expected_shift = (
+        sp.pi**2 * n**2 * (sp.pi * C_u * ell * n - L_u) * (sp.pi * C_u * ell * n + L_u)
+    ) / (C_u**2 * L_u**4)
+    assert sp.simplify(interval_shift - expected_shift) == 0
+
+    print("[PASS] Phase 2 Lifshitz-type u-stabilization and finite-interval massless bound.")
 
 
 def verify_cosmological_extension():
