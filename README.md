@@ -35,26 +35,26 @@ Unlike existing gauge-constrained two-time physics frameworks (such as Itzhak Ba
 - **Preliminary Flat & Lapse Metrics:** $d\Sigma^2 = dx^2 + dy^2 + dz^2 - C_t^2 N(u, t)^2 dt^2 - C_u^2 du^2$ (with $G_{tt} \equiv G_{uu} \equiv 0$, requiring non-constant spatial metric for matter $T_{tt} > 0$).
 - **Cosmological Extension ([`mathematics/cosmological_extension.md`](mathematics/cosmological_extension.md)):** $d\Sigma^2 = a(t,u)^2 d\mathbf{x}^2 - C_t^2 N(t,u)^2 dt^2 - C_u^2 du^2$ recovers the flat 4D Friedmann and continuity equations when $a_u = 0$, and links cross-timeline flux $T_{tu}=0$ to $\partial_u(a_t/N)=0$.
 - **Geodesic & Transition Dynamics ([`mathematics/varying_constants.md`](mathematics/varying_constants.md)):** Verified via Euler–Lagrange equations; coupling $m(\Phi(u))$ to a 5D dilaton-like scalar $\Phi(u)$ generates $G_{\mathrm{eff}}(u)$, $\alpha_{\mathrm{eff}}(u)$, and a dynamical $u$-transition force.
-- **Covariant Foliation & Causality ([`mathematics/causality_foliation.md`](mathematics/causality_foliation.md)):** Unit timelike vector $U_A$ enforces $E_U = -g_{AB}U^A\dot{X}^B > 0$ ($\dot{t}>0$) covariantly and forbids closed causal curves.
-- **Scalar-Field Stability ([`mathematics/stability_analysis.md`](mathematics/stability_analysis.md)):** Unconstrained $\square_5 \phi = 0$ fails ($\omega^2 < 0$ for $q^2/C_u^2 > |\mathbf{k}|^2$); a Lifshitz-type term $-\frac{1}{2}\ell^2(\partial_u^2\phi)^2$ stabilizes massive fields ($\mu^2 \ge \frac{1}{4\ell^2 C_u^4}$, $\mathcal{H}\ge 0$ in $t$) and finite-interval massless fields ($L_u \le \pi C_u \ell$), at the cost of breaking 5D $\mathrm{SO}(3,2)$ symmetry.
-- **Clock Dynamics ([`mathematics/clock_dynamics.md`](mathematics/clock_dynamics.md)):** An adiabatic oscillator model resolves the clock-preservation contradiction in the slow-transit limit.
+- **Covariant Foliation & Causality ([`mathematics/causality_foliation.md`](mathematics/causality_foliation.md)):** Unit timelike vector $U_A$ provides a candidate temporal orientation $E_U = -g_{AB}U^A\dot{X}^B > 0$ ($\dot{t}>0$); preserving $E_U > 0$ for all admissible trajectories remains open.
+- **Scalar-Field Stability ([`mathematics/stability_analysis.md`](mathematics/stability_analysis.md)):** Unconstrained $\square_5 \phi = 0$ fails ($\omega^2 < 0$ for $q^2/C_u^2 > |\mathbf{k}|^2$); a Lifshitz-type term $-\frac{1}{2}\ell^2(\partial_u^2\phi)^2$ stabilizes massive fields ($\mu^2 \ge \frac{1}{4\ell^2 C_u^4}$, $H \ge 0$ in $t$) and finite-interval massless fields ($L_u \le \pi C_u \ell$), at the cost of breaking 5D $\mathrm{SO}(3,2)$ symmetry and making $u$ spatial-like in the field Hamiltonian.
+- **Clock Dynamics ([`mathematics/clock_dynamics.md`](mathematics/clock_dynamics.md)):** An illustrative adiabatic oscillator model replaces the clock-preservation contradiction in the slow-transit limit.
 
 Detailed derivations are documented in [`mathematics/`](mathematics/), [`paper/main.tex`](paper/main.tex), and verified symbolically in [`simulations/verify_tdtm_math.py`](simulations/verify_tdtm_math.py).
 
 ---
 
-## Current Research Status (v0.2.0)
+## Current Research Status (v0.3.0)
 
 | Component | Status | Notes |
 |---|---|---|
-| 5D metric, Christoffel & Einstein tensors | Verified | Checked by hand and SymPy (7-suite verification) |
+| 5D metric, Christoffel & Einstein tensors | Verified | Checked by hand and SymPy (8-suite verification) |
 | Cosmological $a(t,u)$ & 5D conservation | Verified | Recovers 4D Friedmann & continuity limits |
 | Naive 5D scalar field | **Fails stability test** | Exhibits $\omega^2 < 0$ modes for $q^2/C_u^2 > |\mathbf{k}|^2$ |
-| Lifshitz-type $u$-stabilization | **Partial** | Works for massive fields & finite $L_u \le \pi C_u \ell$ massless; breaks $\mathrm{SO}(3,2)$ |
-| Covariant causality ($U_A$) | **Partial** | Forbids closed loops; dynamical coupling needed for large $\dot{u}$ |
-| Clock dynamics & varying $G(u), \alpha(u)$ | **Partial** | Adiabatic clock law & dilaton action formulated; $\Phi(u)$ profile open |
-| Interacting QFT & non-compact $\mu=0$ | Unresolved | Ghost-free interacting QFT & 4D gauge localization remain open |
-| Experimental predictions | None | Framework does not yet yield falsifiable predictions |
+| Lifshitz-type $u$-stabilization | **Partial** | Stabilizes free massive & finite-interval massless modes; makes $u$ spatial-like in $H$ |
+| Covariant orientation ($U_A$) | **Partial** | Candidate orientation; $E_U > 0$ not guaranteed for large $\dot{u}$ |
+| Clock dynamics & dilaton ansatz | **Partial** | Illustrative adiabatic clock & einbein ansatz; $\Phi$ action & profile open |
+| Interacting QFT & non-compact $\mu=0$ | Unresolved | $\lambda\phi^4$ non-renormalizable ($[\lambda]=-1/2$); UV completion open |
+| Experimental predictions | None | Candidate quantities ($\Omega_u, m_{\mathrm{eff},n}^2$) only; no empirical bounds yet |
 
 ---
 
