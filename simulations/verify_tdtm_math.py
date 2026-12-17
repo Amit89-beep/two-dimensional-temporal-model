@@ -329,6 +329,17 @@ def verify_varying_constants_coupling():
     print("[PASS] Phase 2 coupled scalar-particle u-transition equation.")
 
 
+def verify_eft_and_scaling():
+    d_eff = sp.Rational(1, 1) + sp.Rational(3, 1) + sp.Rational(1, 2)
+    dim_phi = (d_eff - 2) / 2
+    dim_lam = d_eff - 4 * dim_phi
+    assert d_eff == sp.Rational(9, 2)
+    assert dim_phi == sp.Rational(5, 4)
+    assert dim_lam == sp.Rational(-1, 2)
+
+    print("[PASS] Phase 2 Lifshitz EFT scaling dimensions (d_eff=9/2, [lambda]=-1/2).")
+
+
 if __name__ == "__main__":
     verify_geometry_and_curvature()
     verify_particle_dynamics()
@@ -337,3 +348,4 @@ if __name__ == "__main__":
     verify_cosmological_extension()
     verify_causality_foliation()
     verify_varying_constants_coupling()
+    verify_eft_and_scaling()
