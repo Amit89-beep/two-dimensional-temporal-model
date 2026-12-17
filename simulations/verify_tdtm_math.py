@@ -242,9 +242,98 @@ def verify_cosmological_extension():
     print("[PASS] Phase 2 cosmological Einstein tensor and 5D conservation law.")
 
 
+def verify_causality_foliation():
+    x, y, z, t, u = sp.symbols("x y z t u", real=True)
+    C_t, C_u = sp.symbols("C_t C_u", positive=True, real=True)
+    a = sp.Function("a")(t, u)
+    N = sp.Function("N")(t, u)
+    coords = [x, y, z, t, u]
+
+    g = sp.diag(a**2, a**2, a**2, -(C_t**2) * N**2, -(C_u**2))
+    g_inv = g.inv()
+    dim = 5
+
+    Gamma = [
+        [[sp.Integer(0) for _ in range(dim)] for _ in range(dim)] for _ in range(dim)
+    ]
+    for A in range(dim):
+        for B in range(dim):
+            for C in range(dim):
+                val = sum(
+                    sp.Rational(1, 2)
+                    * g_inv[A, D]
+                    * (
+                        sp.diff(g[C, D], coords[B])
+                        + sp.diff(g[B, D], coords[C])
+                        - sp.diff(g[B, C], coords[D])
+                    )
+                    for D in range(dim)
+                )
+                Gamma[A][B][C] = sp.simplify(val)
+
+    U_down = [sp.Integer(0), sp.Integer(0), sp.Integer(0), -C_t * N, sp.Integer(0)]
+    norm = sp.simplify(
+        sum(g_inv[A, B] * U_down[A] * U_down[B] for A in range(dim) for B in range(dim))
+    )
+    assert norm == -1
+
+    nabla_U_sym = sp.zeros(dim, dim)
+    for A in range(dim):
+        for B in range(dim):
+            val = sp.Rational(1, 2) * (
+                sp.diff(U_down[A], coords[B])
+                + sp.diff(U_down[B], coords[A])
+                - 2 * sum(Gamma[C][A][B] * U_down[C] for C in range(dim))
+            )
+            nabla_U_sym[A, B] = sp.simplify(val)
+
+    assert nabla_U_sym[0, 0] == a * sp.diff(a, t) / (C_t * N)
+    assert nabla_U_sym[3, 4] == C_t * sp.diff(N, u) / 2
+    assert nabla_U_sym[3, 3] == 0
+    assert nabla_U_sym[4, 4] == 0
+
+    print("[PASS] Phase 2 covariant foliation vector U_A and causality checks.")
+
+
+def verify_varying_constants_coupling():
+    lam = sp.Symbol("lambda", real=True)
+    x = sp.Function("x")(lam)
+    y = sp.Function("y")(lam)
+    z = sp.Function("z")(lam)
+    t = sp.Function("t")(lam)
+    u = sp.Function("u")(lam)
+    C_t, C_u = sp.symbols("C_t C_u", positive=True, real=True)
+    a = sp.Function("a")(t, u)
+    N = sp.Function("N")(t, u)
+    Phi = sp.Function("Phi")(u)
+    m = sp.Function("m")(Phi)
+
+    L = sp.Rational(1, 2) * (
+        a**2
+        * (sp.diff(x, lam) ** 2 + sp.diff(y, lam) ** 2 + sp.diff(z, lam) ** 2)
+        - C_t**2 * N**2 * sp.diff(t, lam) ** 2
+        - C_u**2 * sp.diff(u, lam) ** 2
+        - m**2
+    )
+    p_u = sp.diff(L, sp.diff(u, lam))
+    el_u = sp.simplify((sp.diff(p_u, lam) - sp.diff(L, u)) / (-(C_u**2)))
+    expected = (
+        sp.diff(u, lam, 2)
+        - (C_t**2 / C_u**2) * N * sp.diff(N, u) * sp.diff(t, lam) ** 2
+        + (a * sp.diff(a, u) / C_u**2)
+        * (sp.diff(x, lam) ** 2 + sp.diff(y, lam) ** 2 + sp.diff(z, lam) ** 2)
+        - (m * sp.diff(m, Phi) * sp.diff(Phi, u)) / C_u**2
+    )
+    assert sp.simplify(el_u - expected) == 0
+
+    print("[PASS] Phase 2 coupled scalar-particle u-transition equation.")
+
+
 if __name__ == "__main__":
     verify_geometry_and_curvature()
     verify_particle_dynamics()
     verify_scalar_dispersion()
     verify_phase2_stabilization()
     verify_cosmological_extension()
+    verify_causality_foliation()
+    verify_varying_constants_coupling()
