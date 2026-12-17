@@ -43,17 +43,17 @@ Detailed derivations are documented in [`mathematics/`](mathematics/), [`paper/m
 
 ---
 
-## Current Research Status (v0.3.0)
+## Current Research Status (v0.3.11)
 
 | Component | Status | Notes |
 |---|---|---|
 | 5D metric, Christoffel & Einstein tensors | Verified | Checked by hand and SymPy (8-suite verification) |
 | Cosmological $a(t,u)$ & 5D conservation | Verified | Recovers 4D Friedmann & continuity limits |
-| Naive 5D scalar field | **Fails stability test** | Exhibits $\omega^2 < 0$ modes for $q^2/C_u^2 > |\mathbf{k}|^2$ |
-| Lifshitz-type $u$-stabilization | **Partial** | Stabilizes free massive & finite-interval massless modes; makes $u$ spatial-like in $H$ |
-| Covariant orientation ($U_A$) | **Partial** | Candidate orientation; $E_U > 0$ not guaranteed for large $\dot{u}$ |
+| Naive 5D scalar & non-compact Gaussian gauge | **Fails stability test** | $\omega^2 < 0$ scalar modes; exact Hermite $m_{4,1}^2 < 0$ gauge mode |
+| Finite-interval gauge sector (`TDTM-Stable`) | **Conditionally stable** | Proca reduction & $H_{\mathrm{phys}} \ge 0$ for mixed BCs and $L_u \le L_{\mathrm{crit}}$ ($N=192$) |
+| Two-time hypothesis (`TDTM-Core`) | **Unrealized in $S_M+S_L^{(A)}$** | Preferred-$t$ Lifshitz formulation makes $u$ spatial-like in $H$ |
 | Clock dynamics & dilaton ansatz | **Partial** | Illustrative adiabatic clock & einbein ansatz; $\Phi$ action & profile open |
-| Interacting QFT & non-compact $\mu=0$ | Unresolved | $\lambda\phi^4$ non-renormalizable ($[\lambda]=-1/2$); UV completion open |
+| Interacting QFT | Unresolved | $\lambda\phi^4$ non-renormalizable ($[\lambda]=-1/2$); UV completion open |
 | Experimental predictions | None | Candidate quantities ($\Omega_u, m_{\mathrm{eff},n}^2$) only; no empirical bounds yet |
 
 ---

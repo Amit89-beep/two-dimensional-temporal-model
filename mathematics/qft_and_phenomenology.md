@@ -1,12 +1,13 @@
 # Non-Compact Gauge Localization, Interacting QFT, and Observational Signatures
 
-## 1. Non-Compact Massless Gauge Localization (No-Go Without Lifshitz UV Term)
-Consider a 5D $U(1)$ gauge field $A_M$ on $g_{AB} = \mathrm{diag}(1,1,1,-C_t^2,-C_u^2)$ coupled to a normalizable $u$-profile $Z(u) > 0$ ($\int_{-\infty}^{\infty} Z(u)\,du < \infty$) in axial gauge $A_u = 0$:
-$$S_{\mathrm{gauge}} = -\frac{1}{4}\int d^4x\,du\,Z(u)\,F_{AB}F^{AB} = \int d^4x\,du\,Z(u)\left[-\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{1}{2 C_u^2}(\partial_u A_\mu)(\partial_u A^\mu)\right]$$
-Separating $A_\mu(x,t,u) = \epsilon_\mu(x,t)\psi(u)$ with $\square_4 \epsilon_\mu = m_4^2 \epsilon_\mu$ gives the Sturm–Liouville equation $\frac{1}{C_u^2 Z(u)}\frac{d}{du}(Z(u)\psi') = m_4^2 \psi$. Multiplying by $Z\psi^*$ and integrating over $u$:
-$$m_4^2 = -\frac{\int_{-\infty}^{\infty} Z(u)|\psi'(u)|^2\,du}{C_u^2 \int_{-\infty}^{\infty} Z(u)|\psi(u)|^2\,du} \le 0$$
-- **Result:** While a massless zero mode ($\psi_0 = \mathrm{const}, m_4^2 = 0$) is normalizable, **every excited mode ($\psi' \neq 0$) has $m_4^2 < 0$ (tachyonic instability)** because $g^{uu} = -1/C_u^2 < 0$.
-- **Resolution requirement:** Non-compact gauge localization in $(+,+,+,-,-)$ cannot stabilize excited modes by $Z(u)$ alone; it additionally requires the Lifshitz UV term $-\frac{1}{2}\ell^2(\partial_u^2 A_\mu)^2$ with localization width $\sigma \lesssim C_u \ell$.
+## 1. Non-Compact Massless Gauge Localization (Hermite No-Go)
+Consider the frozen gauge-invariant Lifshitz action $S = S_M + S_L^{(A)}$ on $g_{AB} = \mathrm{diag}(1,1,1,-C_t^2,-C_u^2)$ ($\sqrt{|g|} = C_t C_u$):
+$$S = \int d^4x\,du\,C_t C_u Z(u)\left[-\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{1}{2 C_u^2}F_{u\mu}F_u{}^\mu - \frac{\ell^2}{2}(\partial_u F_{u\mu})(\partial_u F_u{}^\mu)\right]$$
+On $\mathbb{R}$ with $Z(u) = e^{-u^2/\sigma^2}$, separating $A_\mu(x,t,u) = \epsilon_\mu(x,t)\psi(u)$ ($\square_4 \epsilon_\mu = +m_4^2 \epsilon_\mu$) in $A_u = 0$ gauge gives the exact Hermite eigenvalues:
+$$m_{4,n}^2 = \frac{4n(n-1)\ell^2}{\sigma^4} - \frac{2n}{C_u^2 \sigma^2}, \qquad n = 0, 1, 2, \dots$$
+Because $\psi_1(u) = 2u/\sigma$ has $\psi_1'' \equiv 0$, $m_{4,1}^2 = -\frac{2}{C_u^2\sigma^2} < 0$ for all $\ell > 0$. Thus **non-compact Gaussian gauge localization fails even with the Lifshitz term**.
+
+On a finite interval $I = [-L_u/2, L_u/2]$ under the mixed essential + natural BCs ($A_u|_{\partial I}=0, F_{u\mu}|_{\partial I}=0$ essential; $\pi^u|_{\partial I}=0$ natural), $T = -L_4$ is self-adjoint with compact resolvent, the Wilson line $W = \int_I A_u\,du$ is gauge-removable for unconstrained $\chi|_{\partial I}$ ($\partial_u\chi|_{\partial I}=0$), and eliminating $A_{t,n}$ via Gauss's law yields 2 massless photons ($n=0$) and 3 healthy Proca polarizations ($n\ge 1$) with $H_{\mathrm{phys}} \ge 0$ for $L_u \le L_{\mathrm{crit}}(\sigma, C_u, \ell)$ (verified up to $N=192$ in `simulations/gauge_spectrum_audit.py`).
 
 ## 2. Interacting QFT and Effective Field Theory Status (OP15)
 For the Lifshitz-stabilized scalar field with $\mathcal{L}_0$ (where $\omega_{\mathbf{k},q}^2 \ge 0$ and $\mathcal{H}_0 \ge 0$ in $t$):
