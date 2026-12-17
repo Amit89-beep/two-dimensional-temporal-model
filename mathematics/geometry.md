@@ -1,0 +1,30 @@
+# Five-Dimensional Geometry in TDTM
+
+## 1. Coordinate System
+TDTM models a five-dimensional manifold $\mathcal{M}_5$ with coordinates:
+$$X^A = (x, y, z, t, u), \qquad A \in \{1,2,3,4,5\}$$
+- $[x] = [y] = [z] = L$ (length)
+- $[t] = T$ (global mathematical temporal reference)
+- $[u] = U$ (second physical temporal coordinate; may carry time dimension $T$ or its own temporal unit)
+
+## 2. Candidate Metrics
+### Flat Metric Ansatz
+$$d\Sigma^2 = dx^2 + dy^2 + dz^2 - C_t^2\,dt^2 - C_u^2\,du^2$$
+with signature $(+,+,+,-,-)$, where $[C_t] = L/T$ and $[C_u] = L/U$ are constant metric conversion scales. Note that $C_t$ and $C_u$ are **not** the hypothesized $u$-dependent local speed of light $c(u)$.
+
+### Lapse-Modified Metric Ansatz
+$$d\Sigma^2 = dx^2 + dy^2 + dz^2 - C_t^2 N(u,t)^2\,dt^2 - C_u^2\,du^2$$
+where $N(u,t) > 0$ is dimensionless and encodes the local clock rate $d\tau_u = N(u,t)\,dt$.
+
+## 3. Metric Tensor, Inverse, and Determinant
+In matrix form:
+$$g_{AB} = \mathrm{diag}\!\left(1,\; 1,\; 1,\; -C_t^2 N(u,t)^2,\; -C_u^2\right)$$
+$$g^{AB} = \mathrm{diag}\!\left(1,\; 1,\; 1,\; -\frac{1}{C_t^2 N(u,t)^2},\; -\frac{1}{C_u^2}\right)$$
+Because there are two negative eigenvalues, the determinant is **positive**:
+$$g \equiv \det(g_{AB}) = +C_t^2 C_u^2 N(u,t)^2 > 0$$
+Thus the invariant volume element is $\sqrt{|g|} = \sqrt{g} = C_t C_u N(u,t)$.
+
+## 4. Open Geometric Questions
+- Whether $N(u,t)$ represents a genuine dynamical degree of freedom or (when $N=N(t)$) a coordinate reparameterization of $t$.
+- Whether off-diagonal cross terms $g_{tu}$ are required by 5D Einstein field equations.
+- How causal intervals and proper time are defined when $du \neq 0$ in signature $(+,+,+,-,-)$.

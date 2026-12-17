@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you reference or critique this preliminary theoretical framework, please cite it as below."
+title: "Two-Dimensional Temporal Model: A Preliminary Mathematical Framework for a Universe with Two Temporal Dimensions"
+type: software
+authors:
+  - family-names: "Dwivedi"
+    given-names: "Amit"
+    affiliation: "Independent Researcher"
+abstract: >-
+  A speculative, preliminary theoretical physics framework investigating a
+  five-dimensional spacetime with three spatial dimensions and two independent
+  temporal dimensions X^A = (x, y, z, t, u). The repository documents the
+  candidate metric geometry, geodesic equations, particle dynamics, an
+  unconstrained scalar-field stability analysis revealing imaginary-frequency
+  modes, and open mathematical problems.
+keywords:
+  - two-dimensional temporal model
+  - two-time physics
+  - ultrahyperbolic equations
+  - differential geometry
+  - general relativity
+  - theoretical physics
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-17"
+repository-code: "https://github.com/amitdwivedi/two-dimensional-temporal-model"
