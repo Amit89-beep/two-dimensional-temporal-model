@@ -24,7 +24,13 @@ Because there are two negative eigenvalues, the determinant is **positive**:
 $$g \equiv \det(g_{AB}) = +C_t^2 C_u^2 N(u,t)^2 > 0$$
 Thus the invariant volume element is $\sqrt{|g|} = \sqrt{g} = C_t C_u N(u,t)$.
 
-## 4. Open Geometric Questions
-- Whether $N(u,t)$ represents a genuine dynamical degree of freedom or (when $N=N(t)$) a coordinate reparameterization of $t$.
+## 4. Curvature and Coordinate Artifacts
+For the lapse-modified ansatz, the nonzero Ricci tensor components and Ricci scalar are:
+$$R_{tt} = -\frac{C_t^2}{C_u^2} N N_{uu}, \qquad R_{uu} = -\frac{N_{uu}}{N}, \qquad R = \frac{2 N_{uu}}{C_u^2 N}$$
+- If $N = N(t)$ only ($N_u = 0$), then $R_{AB} = 0$ and $N(t)\,dt$ is merely a coordinate reparameterization of $t$.
+- Genuine Ricci curvature in this diagonal ansatz requires $N_{uu} \neq 0$.
+
+## 5. Open Geometric Questions
+- Whether $N(u,t)$ represents a genuine dynamical degree of freedom.
 - Whether off-diagonal cross terms $g_{tu}$ are required by 5D Einstein field equations.
 - How causal intervals and proper time are defined when $du \neq 0$ in signature $(+,+,+,-,-)$.

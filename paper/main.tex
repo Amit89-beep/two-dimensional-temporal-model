@@ -80,7 +80,7 @@ As a baseline ansatz, we consider the flat five-dimensional line element with si
   d\Sigma^2 = dx^2 + dy^2 + dz^2 - C_t^2\,dt^2 - C_u^2\,du^2,
   \label{eq:flat_metric}
 \end{equation}
-where $C_t$ and $C_u$ are constant conversion scales with dimensions of velocity (assuming $t$ and $u$ carry dimensions of time) converting temporal intervals into length units. Note that $C_t$ and $C_u$ are metric scale parameters and must not be confused with the hypothesized $u$-dependent local speed of light $c(u)$.
+where $C_t$ and $C_u$ are constant conversion scales ($[C_t] = L/T$, $[C_u] = L/U$, or both $L/T$ if $u$ carries units of time) converting temporal intervals into length units. Note that $C_t$ and $C_u$ are metric scale parameters and must not be confused with the hypothesized $u$-dependent local speed of light $c(u)$.
 
 \subsection{General Curved Metric and Lapse-Modified Ansatz}
 More generally, TDTM permits a curved five-dimensional metric $d\Sigma^2 = g_{AB}(X)\,dX^A dX^B$, which may include off-diagonal cross terms. As a minimal non-flat test case incorporating local clock rates, we examine:
@@ -88,10 +88,10 @@ More generally, TDTM permits a curved five-dimensional metric $d\Sigma^2 = g_{AB
   d\Sigma^2 = dx^2 + dy^2 + dz^2 - C_t^2 N(u,t)^2\,dt^2 - C_u^2\,du^2,
   \label{eq:lapse_metric}
 \end{equation}
-where $N(u,t) > 0$ is dimensionless. Whether $N(u,t)$ can be consistently interpreted as a physical lapse-like degree of freedom rather than a coordinate artifact in $t$ (when $N$ depends only on $t$) or an effective coupling to $u$ remains to be established from field equations.
+where $N(u,t) > 0$ is dimensionless. For this diagonal ansatz, the nonzero Ricci tensor components and Ricci scalar are $R_{tt} = -(C_t^2/C_u^2) N N_{uu}$, $R_{uu} = -N_{uu}/N$, and $R = 2 N_{uu}/(C_u^2 N)$. Consequently, if $N = N(t)$ is independent of $u$ (so $N_{uu}=0$), the metric is Ricci-flat and $N(t)\,dt$ is merely a coordinate reparameterization of $t$; genuine curvature in this ansatz requires $N_{uu} \neq 0$. Whether $N(u,t)$ can be consistently interpreted as a physical lapse-like degree of freedom remains to be established from field equations.
 
 \section{Local Clock Structure}
-Within a single timeline ($du = 0$, $dx=dy=dz=0$), Eq.~\eqref{eq:lapse_metric} reduces to $d\Sigma^2 = -C_t^2 N(u,t)^2\,dt^2$, motivating the provisional identification $d\tau_u = N(u,t)\,dt$. For an observer at fixed spatial position moving in $u$, a candidate geometric interval is:
+Within a single timeline ($du = 0$, $dx=dy=dz=0$), Eq.~\eqref{eq:lapse_metric} reduces to $d\Sigma^2 = -C_t^2 N(u,t)^2\,dt^2$, motivating the provisional identification $d\tau_u = N(u,t)\,dt$. For an observer at fixed spatial position moving in $u$, dividing $-d\Sigma^2|_{dx=dy=dz=0}$ by $C_t^2$ yields a candidate geometric interval:
 \begin{equation}
   d\tau_{\mathrm{geom}}^2 = N(u,t)^2\,dt^2 + \left(\frac{C_u}{C_t}\right)^2 du^2.
   \label{eq:tau_geom}

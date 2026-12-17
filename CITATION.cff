@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you reference or critique this preliminary theoretical framework, please cite it as below."
-title: "Two-Dimensional Temporal Model: A Preliminary Mathematical Framework for a Universe with Two Temporal Dimensions"
+title: "Two-Dimensional Temporal Model (TDTM)"
 type: software
 authors:
   - family-names: "Dwivedi"
@@ -23,4 +23,12 @@ keywords:
 license: MIT
 version: "0.1.0"
 date-released: "2026-12-17"
-repository-code: "https://github.com/amitdwivedi/two-dimensional-temporal-model"
+preferred-citation:
+  type: report
+  authors:
+    - family-names: "Dwivedi"
+      given-names: "Amit"
+      affiliation: "Independent Researcher"
+  title: "Two-Dimensional Temporal Model: A Preliminary Mathematical Framework for a Universe with Two Temporal Dimensions"
+  year: 2026
+  notes: "Speculative preliminary working paper; unvalidated."
