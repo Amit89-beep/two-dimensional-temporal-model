@@ -75,7 +75,13 @@ def verify_geometry_and_curvature():
     assert Ric[4, 4] == -sp.diff(N, u, 2) / N
     assert R_scalar == 2 * sp.diff(N, u, 2) / (C_u**2 * N)
 
-    print("[PASS] Metric, Christoffel symbols, Ricci tensor, and Ricci scalar.")
+    G = sp.simplify(Ric - sp.Rational(1, 2) * R_scalar * g)
+    assert G[3, 3] == 0
+    assert G[4, 4] == 0
+    for i in range(3):
+        assert G[i, i] == -sp.diff(N, u, 2) / (C_u**2 * N)
+
+    print("[PASS] Metric, Christoffel symbols, Ricci tensor, Ricci scalar, and 5D Einstein tensor.")
 
 
 def verify_particle_dynamics():
@@ -141,7 +147,96 @@ def verify_scalar_dispersion():
     print("[PASS] Scalar-field wave equation and dispersion relation.")
 
 
+def verify_phase2_stabilization():
+    k, q, C_t, C_u, N, mu, ell = sp.symbols(
+        "k q C_t C_u N mu ell", positive=True, real=True
+    )
+    f = mu**2 - q**2 / C_u**2 + ell**2 * q**4
+    q_crit = sp.solve(sp.diff(f, q), q)[0]
+    assert q_crit == sp.sqrt(2) / (2 * C_u * ell)
+    f_min = sp.simplify(f.subs(q, q_crit))
+    assert f_min == mu**2 - 1 / (4 * C_u**4 * ell**2)
+
+    print("[PASS] Phase 2 Lifshitz-type u-stabilization threshold.")
+
+
+def verify_cosmological_extension():
+    x, y, z, t, u = sp.symbols("x y z t u", real=True)
+    C_t, C_u = sp.symbols("C_t C_u", positive=True, real=True)
+    a = sp.Function("a")(t, u)
+    N = sp.Function("N")(t, u)
+    rho = sp.Function("rho")(t, u)
+    p = sp.Function("p")(t, u)
+    p_u = sp.Function("p_u")(t, u)
+    coords = [x, y, z, t, u]
+
+    g = sp.diag(a**2, a**2, a**2, -(C_t**2) * N**2, -(C_u**2))
+    g_inv = g.inv()
+    dim = 5
+
+    Gamma = [
+        [[sp.Integer(0) for _ in range(dim)] for _ in range(dim)] for _ in range(dim)
+    ]
+    for A in range(dim):
+        for B in range(dim):
+            for C in range(dim):
+                val = sum(
+                    sp.Rational(1, 2)
+                    * g_inv[A, D]
+                    * (
+                        sp.diff(g[C, D], coords[B])
+                        + sp.diff(g[B, D], coords[C])
+                        - sp.diff(g[B, C], coords[D])
+                    )
+                    for D in range(dim)
+                )
+                Gamma[A][B][C] = sp.simplify(val)
+
+    Ric = sp.zeros(dim, dim)
+    for B in range(dim):
+        for C in range(dim):
+            val = sp.Integer(0)
+            for A in range(dim):
+                val += sp.diff(Gamma[A][B][C], coords[A]) - sp.diff(
+                    Gamma[A][B][A], coords[C]
+                )
+                for D in range(dim):
+                    val += (
+                        Gamma[A][A][D] * Gamma[D][B][C]
+                        - Gamma[A][C][D] * Gamma[D][B][A]
+                    )
+            Ric[B, C] = sp.simplify(val)
+
+    R_scalar = sp.simplify(
+        sum(g_inv[B, C] * Ric[B, C] for B in range(dim) for C in range(dim))
+    )
+    G = sp.simplify(Ric - sp.Rational(1, 2) * R_scalar * g)
+
+    expected_G_tu = 3 * (
+        -N * sp.diff(a, t, u) + sp.diff(N, u) * sp.diff(a, t)
+    ) / (N * a)
+    assert sp.simplify(G[3, 4] - expected_G_tu) == 0
+
+    T_mixed = sp.diag(p, p, p, -rho, p_u)
+    T_up = sp.simplify(T_mixed * g_inv)
+    sqrt_g = C_t * C_u * N * a**3
+
+    cons_t = sp.simplify(
+        sum(sp.diff(sqrt_g * T_mixed[A, 3], coords[A]) for A in range(dim)) / sqrt_g
+        - sp.Rational(1, 2)
+        * sum(
+            sp.diff(g[A, C], t) * T_up[A, C] for A in range(dim) for C in range(dim)
+        )
+    )
+    expected_cons_t = -(sp.diff(rho, t) + 3 * (sp.diff(a, t) / a) * (rho + p))
+    assert sp.simplify(cons_t - expected_cons_t) == 0
+
+    print("[PASS] Phase 2 cosmological Einstein tensor and 5D conservation law.")
+
+
 if __name__ == "__main__":
     verify_geometry_and_curvature()
     verify_particle_dynamics()
     verify_scalar_dispersion()
+    verify_phase2_stabilization()
+    verify_cosmological_extension()

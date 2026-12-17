@@ -5,9 +5,10 @@ If entities or information can transfer between timelines, 4D energy-momentum co
 
 ## What Is Established
 - For the quadratic particle Lagrangian, $p_u = -m C_u^2 \dot{u}$ is conserved only when $N_u = 0$.
+- **5D Cosmological Conservation (Phase 2):** For $d\Sigma^2 = a(t,u)^2 d\mathbf{x}^2 - C_t^2 N(t,u)^2 dt^2 - C_u^2 du^2$ and diagonal $T^A{}_B = \mathrm{diag}(p,p,p,-\rho,p_u)$ (zero cross-timeline flux $T_{tu}=0$), $\nabla_A T^A{}_B = 0$ yields the standard 4D continuity equation $\partial_t\rho + 3(a_t/a)(\rho+p) = 0$ along $t$ and the balance equation $\partial_u p_u + 3(a_u/a)(p_u - p) + (N_u/N)(\rho + p_u) = 0$ along $u$ (see [mathematics/cosmological_extension.md](../mathematics/cosmological_extension.md)).
 
 ## What Remains Unknown
-- The full 5D stress-energy tensor $T^{AB}$ and its covariant conservation $\nabla_A T^{AB} = 0$ in a $(+,+,+,-,-)$ geometry.
+- The general conservation equations when cross-timeline energy flux $T_{tu} \neq 0$ is present.
 - Whether information can propagate across $u$ independently of a massive physical carrier.
 
 ## Required Work & Success Criteria

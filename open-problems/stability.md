@@ -4,11 +4,15 @@
 An unconstrained massless scalar field on the $(+,+,+,-,-)$ background yields $\omega^2/(C_t^2 N^2) = |\mathbf{k}|^2 - q^2/C_u^2$, producing imaginary frequencies ($\omega^2 < 0$) and exponential runaway modes $e^{\pm \gamma t}$ whenever $q^2/C_u^2 > |\mathbf{k}|^2$. A physical theory cannot have an unstable vacuum.
 
 ## What Is Established
-- Naive $\square_5 \phi = 0$ fails the linear mode stability test.
-- Exponentially growing modes appear in $t$ for high-$q$, low-$|\mathbf{k}|$ modes.
+- Naive $\square_5 \phi = 0$ fails the linear mode stability test, with exponential runaway modes in $t$ for $q^2/C_u^2 > |\mathbf{k}|^2$.
+- **Phase 2 tests ([mathematics/stability_analysis.md](../mathematics/stability_analysis.md)):**
+  - *Compactifying $u$* worsens the instability for $n \neq 0$ modes.
+  - *Craig–Weinstein spectral restriction* ($|\mathbf{k}|^2 + \mu^2 \ge q^2/C_u^2$) stabilizes the linear theory while preserving $v_u \neq 0$, but is nonlocal and challenged by interactions.
+  - *Lifshitz-type $-\frac{1}{2}\ell^2(\partial_u^2\phi)^2$* stabilizes massive fields with $\mu^2 \ge \frac{1}{4\ell^2 C_u^4}$ without $t$-evolution Ostrogradsky ghosts ($\mathcal{H} \ge 0$), at the cost of breaking 5D $SO(3,2)$ symmetry and leaving $\mu = 0$ massless fields unstable at low $|\mathbf{k}|$.
 
 ## What Remains Unknown
-- Whether constraints, gauge symmetries, non-minimal couplings, or restricted sectors can eliminate $\omega^2 < 0$ modes without trivializing $u$.
+- How to stabilize **massless** fields ($\mu = 0$) in 5D (or whether massless fields must be localized to 4D timelines).
+- Whether nonlinear interactions preserve stability in either the Lifshitz-type or constrained-data approaches.
 
 ## Required Work & Success Criteria
 - **Work needed:** Hamiltonian and spectral analysis of candidate constrained 5D actions.
